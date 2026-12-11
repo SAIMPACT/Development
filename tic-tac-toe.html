@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      body {
+        /* background-color: ; */
+        color: #001219;
+      }
+      #main {
+        margin: 10px 38%;
+        padding-bottom: 20px;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+        /* border: 2px solid black; */
+        background-color: palevioletred;
+        height: fit-content;
+        width: 400px;
+        box-shadow:
+          rgba(0, 0, 0, 0.25) 0px 54px 55px,
+          rgba(0, 0, 0, 0.12) 0px -12px 30px,
+          rgba(0, 0, 0, 0.12) 0px 4px 6px,
+          rgba(0, 0, 0, 0.17) 0px 12px 13px,
+          rgba(0, 0, 0, 0.09) 0px -3px 5px;
+      }
+      #game {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        width: 320px;
+        /* border: 2px solid black; */
+      }
+      .button {
+        border-radius: 10px;
+        border: none;
+        color: #000;
+        background-color: yellow;
+        box-shadow: rgb(38, 57, 77) 0px 20px 30px -10px;
+        height: 100px;
+        width: 100px;
+        font-size: 48px;
+        transition: 0.5s;
+      }
+      .button:hover {
+        scale: 1.1;
+      }
+      #reset {
+        border-radius: 10px;
+        padding: 10px;
+        border: none;
+        color: #000;
+        background-color: yellowgreen;
+        box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+        /* height: 60px; */
+        /* width: 100px; */
+        font-size: 48px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="main">
+      <h1 id="heading">Tic-Tac-Toe</h1>
+      <div id="game">
+        <button class="button"></button><button class="button"></button
+        ><button class="button"></button><button class="button"></button>
+        <button class="button"></button><button class="button"></button
+        ><button class="button"></button><button class="button"></button>
+        <button class="button"></button>
+      </div>
+      <h1 id="winner"></h1>
+      <button id="reset">reset</button>
+    </div>
+    <script>
+      let wins = [
+        [0, 1, 2],
+        [3, 4, 5],
+        [6, 7, 8],
+        [0, 3, 6],
+        [1, 4, 7],
+        [2, 5, 8],
+        [0, 4, 8],
+        [2, 4, 6],
+      ];
+      let btn = document.querySelectorAll(".button");
+      let winner = document.querySelector("#winner");
+      let reset = document.querySelector("#reset");
+      let playerX = true;
+      let count = 0;
+      for (let btns of btn) {
+        btns.addEventListener("click", (e) => {
+          if (playerX) {
+            btns.innerText = "X";
+            btns.disabled = true;
+            playerX = false;
+            count++;
+          } else {
+            btns.innerText = "O";
+            btns.disabled = true;
+            count++;
+            playerX = true;
+          }
+          for (let win of wins) {
+            let pos1 = btn[win[0]].innerText;
+            let pos2 = btn[win[1]].innerText;
+            let pos3 = btn[win[2]].innerText;
+            if (pos1 != "" && pos2 != "" && pos3 != "") {
+              if (pos1 === pos2 && pos2 === pos3) {
+                winner.innerHTML = "Winner is Player" + pos1;
+                for (let btns1 of btn) {
+                  btns1.disabled = true;
+                }
+              }
+            }
+          }
+          reset.addEventListener("click", (e) => {
+            for (let btns of btn) {
+              btns.disabled = false;
+            }
+            let playerX = true;
+            winner.innerText = "";
+            btns.innerText = "";
+            count = 0;
+          });
+          if (count == 9 && winner.innerText == "") {
+            winner.innerText = "Match draw";
+          }
+        });
+      }
+      const expenses = [
+        { name: "Lunch", amount: 80, category: "Food" },
+        { name: "Bus", amount: 25, category: "Travel" },
+        { name: "Tea", amount: 20, category: "Food" },
+        { name: "Notebook", amount: 50, category: "Books" },
+      ];
+      function getCategoryTotal(expenses, category) {
+        let total = 0;
+        for (let expense of expenses) {
+          if (expense.category === category) {
+            total += expense.amount;
+          }
+        }
+        return total;
+      }
+      // console.log(getCategoryTotal(expenses, "Food")); // 100
+      // console.log(getCategoryTotal(expenses, "Travel")); // 25
+      // console.log(getCategoryTotal(expenses, "Sports")); // 0
+      function getExpensesByCategory(expenses, category) {
+        return expenses.filter(function (expense) {
+          return expense.category === category;
+        });
+      }
+      // console.log(getExpensesByCategory(expenses, "Books")[0].name);
+
+      const amount = expenses.map(function (expense) {
+        return expense.amount;
+      });
+
+      console.log(amount);
+      console.log(amount.length);
+
+      const firstFoodExpense = expenses.find(function (expense) {
+        return expense.category === "Food";
+      });
+
+      function findExpenseByName(expenses, name) {
+        return expenses.find(function (expense) {
+          return expense.name === name;
+        });
+      }
+
+      // findExpenseByName(expenses, "NoteBook");
+      console.log(findExpenseByName(expenses, "Notebook"));
+
+      const total = expenses.reduce(function (runningTotal, expense) {
+        return runningTotal + expense.amount;
+      }, 0);
+      console.log(total);
+
+      function getCategoryTotal(expenses, category) {
+        return expenses.reduce(function (total, expense) {
+          if (expense.category === category) {
+            return total+expense.amount; 
+          }
+
+          return total; // Carry the same total forward
+        }, 0);
+      }
+      console.log(getCategoryTotal([], "food"));
+      
+    </script>
+  </body>
+</html>
